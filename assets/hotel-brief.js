@@ -1,0 +1,22 @@
+"use strict";
+const form=document.querySelector('#brief'), steps=[...form.querySelectorAll('fieldset')], status=document.querySelector('#status');
+let step=0,busy=false,requestId=crypto.randomUUID();
+const fields=[...form.querySelectorAll('[name]')].filter(x=>x.name!=='websiteCheck');
+function values(){return Object.fromEntries(fields.map(x=>[x.name,x.value.trim()]));}
+function summary(v){return fields.filter(x=>!['contact','hotel','website','country','city','name','photosUrl'].includes(x.name)&&v[x.name]).map(x=>document.querySelector('label[for="'+x.name+'"]').textContent.replace(' *','')+': '+v[x.name]).join('\n');}
+function show(){steps.forEach((x,i)=>x.hidden=i!==step);document.querySelector('#final').hidden=step!==5;document.querySelector('#back').hidden=step===0;document.querySelector('#next').hidden=step===5;document.querySelector('#send').hidden=step!==5;document.querySelector('#progress').value=Math.min(step+1,5);document.querySelector('#progressText').textContent=step===5?'Проверка перед отправкой':'Шаг '+(step+1)+' из 5';if(step===5){const v=values();document.querySelector('#review').textContent=fields.filter(x=>v[x.name]).map(x=>document.querySelector('label[for="'+x.name+'"]').textContent+': '+v[x.name]).join('\n\n');}status.textContent='';}
+function validStep(){return [...steps[step].querySelectorAll('input,select,textarea')].every(x=>x.reportValidity());}
+document.querySelector('#next').onclick=()=>{if(validStep()){step++;show();form.scrollIntoView({block:'start',behavior:'smooth'});}};
+document.querySelector('#back').onclick=()=>{step--;show();};
+const key='dom-hotel-brief-v1';
+document.querySelector('#save').onclick=()=>{try{localStorage.setItem(key,JSON.stringify({data:values(),requestId}));status.textContent='Черновик сохранён только на этом устройстве. Он ещё не отправлен.';}catch{status.textContent='Браузер не разрешил сохранить черновик. Скопируйте ответы перед закрытием страницы.';}};
+document.querySelector('#restore').onclick=()=>{try{const d=JSON.parse(localStorage.getItem(key));if(!d)throw Error();fields.forEach(x=>{if(typeof d.data[x.name]==='string')x.value=d.data[x.name];});requestId=d.requestId||crypto.randomUUID();status.textContent='Черновик восстановлен.';}catch{status.textContent='Сохранённого черновика нет.';}};
+document.querySelector('#clear').onclick=()=>{try{localStorage.removeItem(key);status.textContent='Сохранённый черновик удалён. Ответы в форме оставлены.';}catch{status.textContent='Не удалось удалить черновик в браузере.';}};
+form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;if(step!==5){document.querySelector('#next').click();return;}if(!document.querySelector('#consent').checked){status.textContent='Для отправки нужно согласие на обработку данных.';return;}for(let i=0;i<5;i++){if([...steps[i].querySelectorAll('input,select,textarea')].some(x=>!x.checkValidity())){step=i;show();validStep();return;}}
+const v=values(), message='БРИФ ОТЕЛЯ\n'+summary(v);if(message.length>2500){status.textContent='Ответы получились очень подробными. Сократите текст примерно на '+(message.length-2500)+' символов; подробности можно приложить ссылкой на документ.';return;}
+const payload={...Object.fromEntries(['hotel','website','country','city','name','contact','photosUrl'].map(k=>[k,v[k]])),message,package:'Custom',language:'ru',requestId,consent:true,privacyVersion:'dom-2026-10-15-v1',consentVersion:'dom-2026-10-15-v1',websiteCheck:form.elements.websiteCheck.value};
+busy=true;document.querySelector('#send').disabled=true;status.textContent='Отправляем бриф…';
+try{const response=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(45000)});const result=await response.json();if(!response.ok||result.ok!==true||result.requestId!==requestId)throw Error();status.textContent='Бриф сохранён. Номер: '+result.requestId+'. Мы свяжемся с вами по указанному email.';document.querySelector('#send').hidden=true;document.querySelector('#back').hidden=true;try{localStorage.removeItem(key);}catch{}}
+catch{status.textContent='Не удалось подтвердить сохранение. Ответы остались в форме. Повторите отправку или сохраните черновик и напишите на shekhovpavel@gmail.com. При повторе используем тот же номер заявки: '+requestId;}
+finally{busy=false;document.querySelector('#send').disabled=false;}});
+show();

@@ -1,0 +1,20 @@
+{
+  "version": "2026-10-23",
+  "currency": "THB",
+  "thbPerRub": 0.41478974307923316,
+  "baseRub": {
+    "room": 6000,
+    "setup": 3000,
+    "hotel": 29000,
+    "large": 49000
+  },
+  "roundingThb": 100,
+  "exchangeRate": {
+    "date": "23.10.2026",
+    "rubPerThb": 2.41086,
+    "thbPerRub": 0.41478974307923316,
+    "hotelTHB": 12000,
+    "source": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=23/10/2026"
+  },
+  "basis": "Owner: Thailand hotel package equivalent to RUB 29000; existing Russian scope rules."
+}

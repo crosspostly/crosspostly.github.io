@@ -1,0 +1,18 @@
+body { padding-bottom: var(--dom-privacy-space, 0px); }
+.dom-cookie-preferences { position: fixed; z-index: 1000; left: 16px; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 24px; padding: 20px 24px; color: #24251f; background: #faf8f1; border: 1px solid #797a70; box-shadow: 0 4px 20px #0002; max-height: 55vh; overflow-y: auto; font: 14px/1.5 Arial, sans-serif; }
+.dom-cookie-preferences[hidden] { display: none; }
+.dom-cookie-copy { flex: 1; min-width: 0; }
+.dom-cookie-preferences h2 { font: 600 17px/1.4 Arial, sans-serif; margin: 0 0 6px; }
+.dom-cookie-preferences p { font: inherit; margin: 0 0 6px; max-width: 80ch; }
+.dom-cookie-preferences a { color: inherit; text-decoration: underline; }
+.dom-cookie-actions { display: flex; flex-wrap: wrap; gap: 10px; flex: 0 1 420px; }
+.dom-cookie-actions button { flex: 1 1 170px; min-height: 44px; padding: 10px 14px; border: 1px solid #55594b; background: #faf8f1; color: #24251f; font: 600 14px/1.4 Arial, sans-serif; cursor: pointer; overflow-wrap: anywhere; }
+.dom-cookie-actions button:hover { background: #e9eadf; }
+.dom-cookie-settings { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; min-height: 44px; }
+.dom-cookie-preferences :focus-visible, .dom-cookie-settings:focus-visible { outline: 3px solid #4b6240; outline-offset: 3px; }
+@media (max-width: 680px) { .dom-cookie-preferences { left: 8px; right: 8px; bottom: 8px; padding: 16px; display: block; } .dom-cookie-actions { margin-top: 12px; } .dom-cookie-actions button { flex-basis: 120px; } }
+
+/* Delhi release: compact desktop presentation, existing consent behavior retained. */
+@media(min-width:801px){.dom-cookie-preferences{left:auto;right:16px;max-width:560px;display:block;padding:15px 18px;font-size:12px}.dom-cookie-preferences h2{font-size:14px}.dom-cookie-actions{margin-top:10px;gap:8px}.dom-cookie-actions button{font-size:12px;min-height:44px;padding:8px 12px}.dom-cookie-preferences p{max-width:70ch}}
+
+.dom-cookie-options{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px}.dom-cookie-options label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.dom-cookie-options input{width:18px;height:18px;flex:none;accent-color:#4b6240}

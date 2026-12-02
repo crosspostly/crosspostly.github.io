@@ -1,0 +1,25 @@
+.shoot-calculator{border-top:1px solid var(--line);scroll-margin-top:110px}
+.shoot-heading{display:grid;grid-template-columns:1fr 1fr;gap:8%;margin-bottom:38px;align-items:end}
+.shoot-heading h2{margin:0}.shoot-heading p{max-width:46ch;color:var(--muted);margin:0}
+.shoot-layout{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:start}
+.shoot-inputs label:not(.shoot-check){display:block;font-weight:600;margin:24px 0 9px}
+.shoot-inputs label:first-child{margin-top:0}
+.shoot-inputs :is(select,input[type=number]){width:100%;background:transparent;border:1px solid #9ba596;color:var(--ink);padding:13px 15px;border-radius:0;font:inherit;min-height:48px}
+.shoot-inputs input[type=number]{max-width:150px;font-size:23px}
+.shoot-inputs select{max-width:100%}
+.shoot-hint{font-size:13px;line-height:1.65;color:var(--muted);margin:10px 0 0}
+.shoot-check{display:flex;gap:12px;align-items:start;font-weight:600;margin-top:26px}
+.shoot-check input{width:20px;height:20px;flex-shrink:0;margin-top:3px;accent-color:#344e39}
+.shoot-result{padding:30px;background:#e8ede4;border-top:2px solid #496341}
+.shoot-budget-label{margin:0 0 24px;font-size:13px;color:var(--muted)}
+#shoot-kind{font-size:19px;margin:0 0 12px}
+#shoot-amount{font-family:Manrope,'Nirmala UI',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:500;line-height:1.2;letter-spacing:-.04em;margin:0 0 20px;overflow-wrap:anywhere}
+#shoot-custom{font-size:15px;line-height:1.65}
+#shoot-error{color:#9b2f23}
+.shoot-result button{margin-top:24px;width:100%;white-space:normal;text-align:center}
+.shoot-downloads{display:flex;flex-direction:column;gap:13px;margin-top:24px;font-size:13px}
+.shoot-downloads a{text-decoration:underline;text-underline-offset:4px}
+.shoot-selection{padding:18px;border:1px solid #889c7c;background:#edf1e9;color:#202922;margin-bottom:24px;font-size:13px}
+.shoot-selection p{white-space:pre-line;line-height:1.65;margin-top:12px}
+.shoot-calculator :focus-visible{outline:2px solid #344e39;outline-offset:4px}
+@media(max-width:760px){.shoot-heading,.shoot-layout{grid-template-columns:1fr;gap:26px}.shoot-heading{margin-bottom:26px}.shoot-result{padding:23px 20px}.shoot-inputs select{font-size:14px}.shoot-heading h2{overflow-wrap:anywhere}}

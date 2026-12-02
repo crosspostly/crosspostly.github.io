@@ -1,0 +1,12 @@
+(function(){
+const el=document.getElementById('domCanvas_1');if(!el)return;
+const rows=[["Номера и санузлы","Бельё и кровати","Видимые предметы","горничная","Доступ к номерам","Вне продажи","Исключение: окно закрыто"],["Доступ","Время съёмки","Продажа номеров","координатор","Доступ к номерам","Вне продажи","Исключение: нет окна"],["Свет и общие зоны","Освещение и чистота","Помощник со светом","сотрудник","Доступ к зонам","Включение света","Исключение: ограничение"]];
+const narrow=typeof window.matchMedia==='function'&&window.matchMedia('(max-width: 600px)').matches,W=narrow?360:800,H=420,pad=narrow?12:18,dpr=Math.max(1,Math.min(3,window.devicePixelRatio||1));
+el.width=W*dpr;el.height=H*dpr;el.style.width='100%';el.style.height='auto';const c=el.getContext('2d');c.scale(dpr,dpr);c.fillStyle='#f4f0e8';c.fillRect(0,0,W,H);c.textBaseline='alphabetic';
+function wrap(value,width,font){c.font=font;const lines=[],words=value.split(' ');let current='';for(const word of words){const candidate=current?current+' '+word:word;if(current&&c.measureText(candidate).width>width){lines.push(current);current=word;}else current=candidate;}if(current)lines.push(current);return lines;}
+function draw(lines,x,y,font,color,step){c.font=font;c.fillStyle=color;for(const text of lines){c.fillText(text,x,y);y+=step;}return y;}
+const headerFont=narrow?'700 15px Arial,sans-serif':'700 21px Arial,sans-serif',titleFont=narrow?'700 14px Arial,sans-serif':'700 16px Arial,sans-serif',bodyFont=narrow?'12.5px Arial,sans-serif':'14px Arial,sans-serif',step=narrow?14.5:16;
+draw(['Финальная проверка перед приездом'],pad,25,headerFont,'#152439',22);
+for(let i=0;i<rows.length;i++){const r=rows[i],y=38+i*114;c.fillStyle='#fffdf8';c.fillRect(pad,y,W-pad*2,110);c.strokeStyle='#c9c0b4';c.lineWidth=1;c.strokeRect(pad,y,W-pad*2,110);draw([r[0]],pad+10,y+17,titleFont,'#946944',18);const fields=['Что проверить: '+r[1]+' · '+r[2],'Ответственный: '+r[3],'Доступ: '+r[4],'Готовность: '+r[5],r[6]];let baseline=y+34;for(let j=0;j<fields.length;j++){const lines=wrap(fields[j],W-pad*2-20,bodyFont);baseline=draw(lines,pad+10,baseline,bodyFont,j===4?'#946944':'#152439',step);}}
+draw(['До приезда: отметить ограничения'],pad,393,'700 11.5px Arial,sans-serif','#946944',14);c.strokeStyle='#152439';c.lineWidth=1.5;c.strokeRect(pad,400,13,13);draw(['Готов'],pad+21,412,'12.5px Arial,sans-serif','#152439',15);c.strokeRect(pad+100,400,13,13);draw(['Исключение'],pad+121,412,'12.5px Arial,sans-serif','#152439',15);
+})();

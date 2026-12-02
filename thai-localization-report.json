@@ -1,0 +1,14 @@
+{
+  "release": "landing\\releases\\20261021-thai-v1",
+  "languages": [
+    "en",
+    "th"
+  ],
+  "translation_method": "machine-assisted draft with direct semantic corrections; no native-speaker signoff claimed",
+  "main": "/?lang=th",
+  "thailand": "/thailand/?lang=th",
+  "static_entry": "/thailand/th.html",
+  "photo_changes": false,
+  "old_release_unchanged": true,
+  "download_limitation": "Existing PDF/legal documents not falsely presented as independently translated Thai documents."
+}
